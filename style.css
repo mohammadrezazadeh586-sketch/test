@@ -1,0 +1,111 @@
+:root {
+  color-scheme: dark;
+  --bg: #0b1220;
+  --panel: #172235;
+  --screen: #0b1424;
+  --key: #26364d;
+  --key-hover: #354963;
+  --text: #f7f9fc;
+  --muted: #9aa9bd;
+  --success: #159b72;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at top, #1d3150 0, var(--bg) 58%);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+}
+.calculator {
+  width: min(100%, 390px);
+  padding: 22px;
+  border: 1px solid #ffffff14;
+  border-radius: 24px;
+  background: var(--panel);
+  box-shadow: 0 24px 70px #0008;
+}
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+h1 { margin: 0; font-size: 21px; letter-spacing: .3px; }
+.subtitle { color: var(--muted); font-size: 12px; margin-top: 4px; }
+.mode {
+  border: 1px solid #ffffff20;
+  background: #ffffff0b;
+  color: var(--muted);
+  border-radius: 20px;
+  padding: 7px 10px;
+  font-size: 11px;
+}
+.display {
+  min-height: 112px;
+  padding: 15px 16px;
+  margin-bottom: 15px;
+  border-radius: 16px;
+  background: var(--screen);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  text-align: right;
+  overflow: hidden;
+}
+#previous {
+  min-height: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+#current {
+  min-height: 42px;
+  margin-top: 5px;
+  font-size: clamp(27px, 8vw, 36px);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.keys {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+button {
+  min-width: 0;
+  height: 58px;
+  border: 0;
+  border-radius: 13px;
+  background: var(--key);
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, transform .08s;
+  user-select: none;
+}
+button:hover { background: var(--key-hover); }
+button:active { transform: scale(.96); }
+button:focus-visible { outline: 2px solid #9fc1ff; outline-offset: 2px; }
+.operator { background: #244b91; }
+.operator:hover { background: #2e60b5; }
+.utility { color: #ffd5da; background: #63303c; }
+.utility:hover { background: #81404e; }
+.equals { background: var(--success); }
+.equals:hover { background: #1bb68a; }
+.zero { grid-column: span 2; }
+.footer {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.5;
+}
+@media (max-width: 360px) {
+  .calculator { padding: 16px; }
+  button { height: 53px; }
+  .keys { gap: 8px; }
+}
